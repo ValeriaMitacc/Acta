@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Acta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@300;400&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    color: #f5f2ff;
+}
+
+/* FONDO ROMÁNTICO ROTO */
+body::before {
+    content: "";
+    position: fixed;
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+
+    background:
+        radial-gradient(circle at 30% 30%, rgba(255, 80, 120, 0.18), transparent 60%),
+        radial-gradient(circle at 70% 60%, rgba(120, 90, 255, 0.18), transparent 60%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.05), transparent 70%),
+        #000;
+
+    animation: moverFondo 20s infinite alternate ease-in-out;
+    z-index: -2;
+}
+
+/* NIEBLA */
+body::after {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.02), transparent 70%);
+    animation: niebla 30s infinite linear;
+    z-index: -1;
+}
+
+/* ANIMACIONES */
+@keyframes respirar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+    100% { transform: scale(1); }
+}
+@keyframes moverFondo {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(-5%, -5%); }
+}
+@keyframes niebla {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(10%, 10%); }
+}
+
+/* PANTALLAS */
+.screen {
+    animation: respirar 6s infinite ease-in-out;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(30px);
+    transition: opacity 1s;
+}
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* TEXTOS */
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+}
+
+/* BOTÓN */
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,120,160,0.3);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    cursor: pointer;
+}
+
+/* INPUT */
+input {
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,120,160,0.3);
+    width: 260px;
+    text-align: center;
+    background: rgba(255,255,255,0.03);
+    color: white;
+}
+
+/* CANVAS */
+canvas {
+    margin-top: 20px;
+    background: rgba(3,3,10,1);
+    border-radius: 12px;
+    border: 1px solid rgba(255,120,160,0.3);
+}
+
+/* GLITCH */
+.glitch-box {
+    position: absolute;
+    margin-left: 320px;
+    margin-top: -120px;
+}
+
+.glitch-box span {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    opacity: 0;
+}
+
+.g1 { color: #fff; }
+.g2 { color: #ff4d6d; }
+.g3 { color: #8f7bff; }
+
+.glitch-active .g1 {
+    opacity: 1;
+    animation: glitchMain 0.9s;
+}
+.glitch-active .g2 {
+    opacity: 0.7;
+    animation: glitchShift1 0.9s;
+}
+.glitch-active .g3 {
+    opacity: 0.7;
+    animation: glitchShift2 0.9s;
+}
+
+@keyframes glitchMain {
+    0% { transform: translate(0); }
+    50% { transform: translate(-3px,2px); }
+    100% { transform: translate(0); opacity:0; }
+}
+@keyframes glitchShift1 {
+    50% { transform: translate(-6px,3px); }
+}
+@keyframes glitchShift2 {
+    50% { transform: translate(6px,-3px); }
+}
+
+/* ACTA */
+.container {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.acta {
+    animation: respirar 6s infinite ease-in-out;
+    width: 760px;
+    padding: 70px;
+    border-radius: 30px;
+    background: rgba(20,20,40,0.75);
+    backdrop-filter: blur(60px);
+    border: 1px solid rgba(255,120,160,0.2);
+    text-align: center;
+}
+
+.titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+}
+
+/* TEXTO ACTA */
+.texto {
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 2;
+    font-size: 19px;
+    white-space: pre-line;
+    text-shadow: 0 0 10px rgba(255,100,150,0.15);
+}
+
+.texto.latido {
+    animation: latido 1.2s infinite;
+}
+@keyframes latido {
+    50% { transform: scale(1.01); }
+}
+
+.firmas {
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.nombre-firma {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="screen" id="step1">
+    <h2>¿Estás seguro de entrar?</h2>
+    <button onclick="next(1,2)">Entrar</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="screen hidden" id="step2">
+    <h2>Antes de seguir…</h2>
+    <button onclick="next(2,3)">Continuar</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="screen hidden" id="step3">
+    <input id="nombre" placeholder="Tu nombre">
+    <canvas id="canvas" width="300" height="150"></canvas>
+
+    <div class="glitch-box" id="glitchBox">
+        <span class="g1" id="g1"></span>
+        <span class="g2" id="g2"></span>
+        <span class="g3" id="g3"></span>
+    </div>
+
+    <button onclick="firmar()">Firmar</button>
+</div>
+
+<!-- ACTA -->
+<div class="container" id="actaContainer">
+<div class="acta">
+<div class="titulo">Acta de matrimonio</div>
+<div class="texto" id="texto"></div>
+<div class="firmas" id="firmas"></div>
+</div>
+</div>
+
+<audio id="latido" loop>
+<source src="https://www.soundjay.com/heartbeat/sounds/heartbeat-01.mp3">
+</audio>
+
+<script>
+function next(a,b){
+    document.getElementById("step"+a).classList.add("hidden");
+    setTimeout(()=>document.getElementById("step"+b).classList.remove("hidden"),500);
+}
+
+const frases = [
+"quédate",
+"no te vayas",
+"seguro?",
+"esto es para siempre",
+"no mires atrás",
+"aún puedes huir"
+];
+
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+let dibujando=false;
+
+let box = document.getElementById("glitchBox");
+let g1 = document.getElementById("g1");
+let g2 = document.getElementById("g2");
+let g3 = document.getElementById("g3");
+
+canvas.addEventListener("mousedown", () => {
+    dibujando = true;
+
+    let txt = frases[Math.floor(Math.random()*frases.length)];
+
+    g1.innerText = txt;
+    g2.innerText = txt;
+    g3.innerText = txt;
+
+    box.classList.remove("glitch-active");
+    void box.offsetWidth;
+    box.classList.add("glitch-active");
+});
+
+canvas.addEventListener("mouseup",()=>dibujando=false);
+
+canvas.addEventListener("mousemove",e=>{
+    if(!dibujando)return;
+
+    ctx.lineWidth=2;
+    ctx.strokeStyle="#ffd6e0";
+    ctx.lineCap="round";
+
+    ctx.lineTo(e.offsetX,e.offsetY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX,e.offsetY);
+});
+
+// TYPEWRITER
+function escribir(texto, el){
+    el.innerHTML="";
+    let i=0;
+    function t(){
+        if(i<texto.length){
+            el.innerHTML+=texto[i];
+            i++;
+            setTimeout(t,28);
+        }
+    }
+    t();
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const app=initializeApp({
+  apiKey:"AIzaSy...",
+  authDomain:"acta-de-matrimonio-64215.firebaseapp.com",
+  projectId:"acta-de-matrimonio-64215"
+});
+
+const db=getFirestore(app);
+const ref=doc(db,"acta","unica");
+
+window.firmar=async function(){
+    const nombre=document.getElementById("nombre").value.trim();
+    if(!nombre)return alert("Pon tu nombre");
+
+    const firma=canvas.toDataURL();
+    const snap=await getDoc(ref);
+
+    let nombres=[],firmas=[];
+    if(snap.exists()){
+        let d=snap.data();
+        nombres=d.nombres||[];
+        firmas=d.firmas||[];
+    }
+
+    if(nombres.includes(nombre)) return alert("Ya firmaste.");
+    if(nombres.length>=2) return alert("Completo.");
+
+    nombres.push(nombre);
+    firmas.push(firma);
+
+    await setDoc(ref,{nombres,firmas});
+};
+
+onSnapshot(ref,(snap)=>{
+    if(!snap.exists())return;
+
+    let {nombres=[],firmas=[]}=snap.data();
+
+    if(nombres.length===2){
+
+        document.getElementById("step3").classList.add("hidden");
+        document.getElementById("actaContainer").style.display="block";
+
+        let textoEl=document.getElementById("texto");
+
+        escribir(
+`${nombres[0]} y ${nombres[1]} decidieron quedarse.
+
+No porque todo fuera perfecto,
+ni porque no doliera.
+
+Sino porque,
+incluso rompiéndose,
+
+seguía sintiéndose correcto.`,
+        textoEl);
+
+        textoEl.classList.add("latido");
+
+        document.getElementById("firmas").innerHTML=`
+        <div>
+            <img src="${firmas[0]}" width="150">
+            <div class="nombre-firma">${nombres[0]}</div>
+        </div>
+        <div>
+            <img src="${firmas[1]}" width="150">
+            <div class="nombre-firma">${nombres[1]}</div>
+        </div>`;
+
+        let latido=document.getElementById("latido");
+        latido.volume=0.08;
+        latido.play();
+    }
+});
+</script>
+
+</body>
+</html>
